@@ -15,6 +15,8 @@ export const palette: Record<string, { bg: string; fg: string; accent: string }>
   "rosario-fitness-games": { bg: "#0a1a38", fg: "#f7fbff", accent: "#2c92f1" },
   // Konstrudesch: navy + naranja
   konstrudesch: { bg: "#1c2535", fg: "#f8f6f2", accent: "#e8850a" },
+  // Ecos del Vacío: noche violeta + dorado del Sol roto
+  "ecos-del-vacio": { bg: "#0b0a14", fg: "#f3efff", accent: "#ffe27a" },
   // Braintly: negro + menta
   braintly: { bg: "#0f0f0f", fg: "#ffffff", accent: "#47ffcb" },
 };

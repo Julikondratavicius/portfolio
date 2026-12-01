@@ -579,3 +579,10 @@ html.menu-open .floating-cta-wrap { opacity: 0; pointer-events: none; }
 /* Título del hero: llena el ancho en tablet y mobile. */
 @media (max-width: 1024px) { .hero-title { font-size: min(15.5vw, 19svh); } }
 @media (max-width: 760px) { .hero-title { font-size: 19.5vw; } }
+
+/* Capturas dentro de un capítulo */
+.chapter-shot { margin: 28px 0 0; }
+.chapter-shot img { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.chapter-shot figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.chapter-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 4px; }
+@media (max-width: 640px) { .chapter-gallery { grid-template-columns: 1fr; } }

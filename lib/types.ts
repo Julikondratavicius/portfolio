@@ -29,6 +29,8 @@ export interface Chapter {
   body: Localized<string[]>;
   bullets?: Localized<string[]>;
   media?: Media;
+  /** Varias capturas en grilla, debajo del texto del capítulo. */
+  gallery?: Media[];
   aside?: {
     title: Localized<string>;
     body: Localized<string>;

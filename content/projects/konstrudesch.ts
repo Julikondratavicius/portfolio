@@ -3,7 +3,7 @@ import type { Project } from "@/lib/types";
 /** Proyecto freelance. Completá los TODO con tus datos reales. */
 export const konstrudesch: Project = {
   slug: "konstrudesch",
-  order: 6,
+  order: 7,
   tier: "project",
   published: true,
 

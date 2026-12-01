@@ -3,7 +3,7 @@ import type { Project } from "@/lib/types";
 /** Completá los TODO con tus datos reales antes de publicar. */
 export const braintly: Project = {
   slug: "braintly",
-  order: 7,
+  order: 8,
   tier: "project",
   published: true,
 

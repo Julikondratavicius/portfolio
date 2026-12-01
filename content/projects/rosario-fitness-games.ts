@@ -3,7 +3,7 @@ import type { Project } from "@/lib/types";
 /** Proyecto freelance. Completá los TODO con tus datos reales. */
 export const rosarioFitnessGames: Project = {
   slug: "rosario-fitness-games",
-  order: 5,
+  order: 6,
   tier: "project",
   published: true,
 

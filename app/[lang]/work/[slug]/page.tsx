@@ -6,6 +6,7 @@ import { href } from "@/lib/href";
 import { getNextProject, getProject, projects } from "@/lib/projects";
 import { isTodo, visible, visibleText } from "@/lib/content";
 import { toneFor } from "@/lib/palette";
+import type { Media } from "@/lib/types";
 import { site } from "@/content/site";
 import { Vignette } from "@/components/vignettes";
 import { ChapterIndex, ReadingProgress } from "@/components/motion";
@@ -175,6 +176,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
                   {chapter.items.map((item, j) => <li key={item} data-reveal style={{ ["--d" as string]: `${j * 0.06}s` }}><span>{String(j + 1).padStart(2, "0")}</span>{item}</li>)}
                 </ul>
               )}
+              {chapter.media && <Shot media={chapter.media} locale={locale} />}
+              {chapter.gallery && chapter.gallery.length > 0 && (
+                <div className="chapter-gallery">
+                  {chapter.gallery.map((media) => <Shot key={media.src} media={media} locale={locale} />)}
+                </div>
+              )}
               {chapter.ecosystem && (
                 <ol className="ecosystem" aria-label={chapter.title[locale]}>
                   {chapter.ecosystem.map((node) => (
@@ -258,5 +265,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
         </Link>
       )}
     </main>
+  );
+}
+
+/** Captura real dentro de un capítulo, con epígrafe opcional. */
+function Shot({ media, locale }: { media: Media; locale: Locale }) {
+  return (
+    <figure className="chapter-shot" data-reveal>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={media.src} alt={media.alt[locale]} width={media.width} height={media.height} loading="lazy" decoding="async" />
+      {media.caption && <figcaption>{media.caption[locale]}</figcaption>}
+    </figure>
   );
 }

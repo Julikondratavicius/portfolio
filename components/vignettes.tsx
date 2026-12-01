@@ -16,6 +16,7 @@ export function Vignette({ slug, locale, size = "card" }: { slug: string; locale
     "rosario-fitness-games": <Site src="/images/projects/rfg-web.webp" domain="rosariofitnessgames.com" alt="Rosario Fitness Games" chips={[`380 ${es ? "atletas" : "athletes"} · 6 workouts`, es ? "Leaderboard por categoría" : "Leaderboard by category"]} />,
     konstrudesch: <Site src="/images/projects/konstrudesch-web.webp" domain="konstrudesch.com.ar" alt="Konstrudesch" chips={["ES / EN", es ? "Obras en 8 provincias" : "Works in 8 provinces"]} />,
     blox: <Site src="/images/projects/blox-web.webp" domain="getblox.io" alt="Blox" chips={["SaaS 0→1", es ? "Construido con IA" : "Built with AI"]} />,
+    "ecos-del-vacio": <Site src="/images/projects/ecos-title.webp" height={900} domain="ecos-del-vacio-five.vercel.app" alt="Ecos del Vacío" chips={[es ? "Jugable en el navegador" : "Playable in the browser", es ? "3 capítulos · 4 finales" : "3 chapters · 4 endings"]} />,
   }[slug];
   if (!body) return null;
   return (
@@ -94,13 +95,13 @@ function Transit({ es }: { es: boolean }) {
 }
 
 /** Captura real del sitio, enmarcada en un navegador. */
-function Site({ src, domain, alt, chips }: { src: string; domain: string; alt: string; chips: string[] }) {
+function Site({ src, domain, alt, chips, height = 1000 }: { src: string; domain: string; alt: string; chips: string[]; height?: number }) {
   return (
     <>
       <figure className="browser browser-shot">
         <div className="browser-bar"><i /><i /><i /><span>{domain}</span></div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} width={1600} height={1000} alt={alt} loading="lazy" decoding="async" />
+        <img src={src} width={1600} height={height} alt={alt} loading="lazy" decoding="async" />
       </figure>
       <div className="float-chip chip-a">{chips[0]}</div>
       {chips[1] && <div className="float-chip chip-b">{chips[1]}</div>}
