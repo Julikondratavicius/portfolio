@@ -167,7 +167,6 @@ export function FloatingCta({ locale }: { locale: Locale }) {
   return (
     <Magnetic className="floating-cta-wrap" strength={0.45}>
       <a className="floating-cta" href={`mailto:${site.email}`}>
-        <span className="pulse" aria-hidden="true" />
         {copy[locale].contact}
         <span className="floating-cta-arrow" aria-hidden="true">↗</span>
       </a>

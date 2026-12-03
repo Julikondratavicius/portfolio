@@ -82,7 +82,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
     ...(project.ai ? [{ id: "ai", label: w.ai }] : []),
     ...(learnings.length ? [{ id: "learnings", label: w.learnings }] : []),
   ];
-  const number = (id: string) => String(index.findIndex((item) => item.id === id) + 1).padStart(2, "0");
 
   const jsonLd = [
     {
@@ -168,7 +167,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
         <article className="case-article">
           {chapters.map((chapter) => (
             <section className="chapter" id={chapter.id} key={chapter.id}>
-              <p className="label chapter-label" data-reveal><span>{number(chapter.id)}</span>{chapter.eyebrow[locale]}</p>
               <h2 data-reveal>{chapter.title[locale]}</h2>
               {chapter.paragraphs.map((paragraph, j) => <p key={j} data-reveal>{paragraph}</p>)}
               {chapter.items.length > 0 && (
@@ -200,7 +198,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
 
           {decisions.length > 0 && (
             <section className="chapter" id="decisions">
-              <p className="label chapter-label" data-reveal><span>{number("decisions")}</span>{w.decisions}</p>
+              <p className="label chapter-label" data-reveal>{w.decisions}</p>
               <div className="decisions">
                 {decisions.map((d, i) => (
                   <article className="decision" key={i} data-reveal>
@@ -216,7 +214,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
 
           {project.ai && (
             <section className="chapter" id="ai">
-              <p className="label chapter-label" data-reveal><span>{number("ai")}</span>{w.ai}</p>
               <h2 data-reveal>{project.ai.title[locale]}</h2>
               <p data-reveal>{project.ai.body[locale]}</p>
               <ul className="chips chapter-chips" data-reveal>{project.ai.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
@@ -225,7 +222,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ lang
 
           {learnings.length > 0 && (
             <section className="chapter" id="learnings">
-              <p className="label chapter-label" data-reveal><span>{number("learnings")}</span>{w.learnings}</p>
+              <p className="label chapter-label" data-reveal>{w.learnings}</p>
               <ol className="learnings">
                 {learnings.map((item) => <li key={item} data-reveal>{item}</li>)}
               </ol>

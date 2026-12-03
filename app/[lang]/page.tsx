@@ -23,16 +23,12 @@ const words = {
       { n: 3, label: "plataformas: web, iOS y Android" },
       { n: 0, text: "0→1", label: "productos llevados de la idea al mercado junto a negocio" },
     ],
-    approachLabel: "Enfoque",
     manifesto: "No diseño pantallas sueltas. Diseño el sistema y las decisiones que hacen que un equipo de producto avance más rápido, con criterio, y sin tener que volver a discutir lo mismo en cada sprint.",
     capabilities: ["Product Strategy", "Experience Design", "Discovery", "User Journeys", "User Flows", "Design Systems", "Stakeholder Management", "Team Leadership", "AI-assisted workflows"],
-    processLabel: "Cómo trabajo",
     processTitle: "Del problema a la experiencia medida",
     processIntro: "Seis pasos que se repiten en cada proyecto. La IA entra donde acelera sin reemplazar el criterio: este portfolio lo diseñé y construí así.",
     aiTag: "IA",
-    expLabel: "Experiencia",
     expTitle: "Dónde lo aprendí",
-    contactLabel: "Contacto",
     contactTitle: ["¿Construimos algo", "que escale?"],
     copy: "Copiar email", copied: "¡Copiado!",
     write: "Escribime",
@@ -51,16 +47,12 @@ const words = {
       { n: 3, label: "platforms: web, iOS and Android" },
       { n: 0, text: "0→1", label: "products taken from idea to market alongside business" },
     ],
-    approachLabel: "Approach",
     manifesto: "I don’t design isolated screens. I design the system and the decisions that help a product team move faster, with clear reasoning, without re-arguing the same things every sprint.",
     capabilities: ["Product Strategy", "Experience Design", "Discovery", "User Journeys", "User Flows", "Design Systems", "Stakeholder Management", "Team Leadership", "AI-assisted workflows"],
-    processLabel: "How I work",
     processTitle: "From the problem to a measured experience",
     processIntro: "Six steps I repeat on every project. AI comes in where it speeds things up without replacing judgment: this portfolio was designed and built that way.",
     aiTag: "AI",
-    expLabel: "Experience",
     expTitle: "Where I learned it",
-    contactLabel: "Contact",
     contactTitle: ["Shall we build", "something that scales?"],
     copy: "Copy email", copied: "Copied!",
     write: "Email me",
@@ -127,7 +119,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* WORK */}
       <section id="work" className="work">
         <div className="section-head">
-          <p className="label" data-reveal>01 — {c.workLabel}</p>
           <h2 className="display-2" data-reveal>{c.workTitle}</h2>
         </div>
         <div className="stack">
@@ -143,7 +134,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               >
                 <div className="panel-media"><Vignette slug={project.slug} locale={locale} /></div>
                 <div className="panel-info">
-                  <div className="panel-meta"><span>{String(i + 1).padStart(2, "0")} — {project.client} · {project.industry[locale]}</span><span>{project.year}</span></div>
+                  <div className="panel-meta"><span>{project.client} · {project.industry[locale]}</span><span>{project.year}</span></div>
                   <h3>{project.tagline[locale]}</h3>
                   <p>{project.summary[locale]}</p>
                   <ul className="chips">{project.tags.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul>
@@ -184,12 +175,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       {/* APPROACH */}
       <section id="approach" className="approach">
-        <p className="label" data-reveal>02 — {c.approachLabel}</p>
         <ScrollText text={c.manifesto} className="manifesto" />
         <div className="principles">
           {principles.map((p) => (
             <article className="principle" key={p.n} data-reveal>
-              <span className="principle-n">{p.n}</span>
               <h3>{p.title[locale]}</h3>
               <p>{p.body[locale]}</p>
             </article>
@@ -203,7 +192,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* PROCESS */}
       <section id="process" className="process">
         <div className="section-head">
-          <p className="label" data-reveal>03 — {c.processLabel}</p>
           <div>
             <h2 className="display-2" data-reveal>{c.processTitle}</h2>
             <p className="process-intro" data-reveal>{c.processIntro}</p>
@@ -226,7 +214,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* EXPERIENCE */}
       <section id="experience" className="experience">
         <div className="section-head">
-          <p className="label" data-reveal>04 — {c.expLabel}</p>
           <h2 className="display-2" data-reveal>{c.expTitle}</h2>
         </div>
         <ol className="jobs">
@@ -244,7 +231,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       {/* CONTACT */}
       <footer className="contact" id="contact">
-        <p className="label">05 — {c.contactLabel}</p>
         <h2 className="contact-title">
           {c.contactTitle.map((line) => <span className="line" key={line} data-reveal><span>{line}</span></span>)}
         </h2>
