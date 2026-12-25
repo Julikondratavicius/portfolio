@@ -5,9 +5,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Senior Product Designer`,
+    name: `${site.name}, ${site.role}`,
     short_name: "JK",
-    description: "Senior Product Designer & Design Lead — Rosario, Argentina.",
+    description: "AI Product Builder en Rosario, Argentina. De la idea al producto.",
     start_url: "/es",
     display: "standalone",
     background_color: "#0a0a0a",

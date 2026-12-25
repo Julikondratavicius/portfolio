@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "export",
+  // Una sola página 404 para todo el sitio, con su propio <html>.
+  experimental: { globalNotFound: true },
   // Hay un package-lock.json suelto en C:\Users\kondr que confunde a Next
   // al inferir la raiz del workspace. Se la fijamos a mano.
   outputFileTracingRoot: path.join(process.cwd()),
