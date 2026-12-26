@@ -8,7 +8,7 @@ export const site = {
   github: "https://github.com/Julikondratavicius",
   url: "https://www.jkondratavicius.com",
   /** Última revisión del contenido. Va al sitemap y a los datos estructurados: cambiala sólo si cambia el contenido. */
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   location: { es: "Rosario, Argentina", en: "Rosario, Argentina" },
   /**
    * Adónde llegan los mails de "Avisame cuando salga": la URL de un servicio de
@@ -99,7 +99,7 @@ export const education: {
   },
   {
     label: { es: "Webflow", en: "Webflow" },
-    title: { es: "101 Certification Exam", en: "101 Certification Exam" },
+    title: { es: "Webflow 101 Certification Exam", en: "Webflow 101 Certification Exam" },
     sub: { es: "Layouts Level 1 & 2", en: "Layouts Level 1 & 2" },
   },
 ];

@@ -69,7 +69,8 @@ export const allProjects: Project[] = [
     where: { es: "Navegador", en: "Browser" },
     line: { es: "Un videojuego donde el pasado cambia el presente.", en: "A video game where the past changes the present." },
     intro: { es: "Un juego de acción completo que se abre en el navegador. Sin descargar nada.", en: "A complete action game that opens in your browser. Nothing to download." },
-    problem: { es: "¿Puede un diseñador hacer un juego entero, de principio a fin, en dos días?", en: "Can a designer make a whole game, start to finish, in two days?" },
+    problemLabel: { es: "La idea", en: "The idea" },
+    problem: { es: "Tenía ganas de hacer un videojuego, y lo hice.", en: "I wanted to make a video game, so I made one." },
     steps: [
       { shot: 2, title: { es: "El mismo lugar, mil años antes", en: "The same place, a thousand years earlier" }, text: { es: "Plantás una semilla en el pasado y hoy hay un puente para cruzar.", en: "Plant a seed in the past and today there’s a bridge to cross." } },
       { shot: 3, focus: [46, 50, 1.35], title: { es: "Peleas que se entienden", en: "Fights you can read" }, text: { es: "Los enemigos avisan antes de atacar. Si perdés, sabés por qué.", en: "Enemies warn you before they strike. If you lose, you know why." } },

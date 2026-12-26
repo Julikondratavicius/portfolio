@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { faq } from "@/content/faq";
+import { faq, pageFaq } from "@/content/faq";
 import { htmlLang, type Locale } from "./i18n";
 import type { Project } from "./types";
 
@@ -110,7 +110,7 @@ export function aboutSchema(locale: Locale) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "AboutPage", "@id": `${page(locale, "/about")}#page`, url: page(locale, "/about"), inLanguage: htmlLang[locale], about: PERSON, mainEntity: { "@id": `${page(locale, "/about")}#faq` }, isPartOf: SITE, dateModified: site.updated },
-      { "@type": "FAQPage", "@id": `${page(locale, "/about")}#faq`, inLanguage: htmlLang[locale], mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q[locale], acceptedAnswer: { "@type": "Answer", text: f.a[locale] } })) },
+      { "@type": "FAQPage", "@id": `${page(locale, "/about")}#faq`, inLanguage: htmlLang[locale], mainEntity: pageFaq.map((f) => ({ "@type": "Question", name: f.q[locale], acceptedAnswer: { "@type": "Answer", text: f.a[locale] } })) },
       crumbs(locale, [[locale === "es" ? "Sobre mí" : "About", "/about"]]),
     ],
   };

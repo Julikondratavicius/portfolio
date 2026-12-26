@@ -66,7 +66,7 @@ export default async function CasePage({ params }: Params) {
       </Scene>
 
       <section className="say">
-        <h2>{c.problem}</h2>
+        <h2>{p.problemLabel?.[locale] ?? c.problem}</h2>
         <p>{p.problem[locale]}</p>
       </section>
 

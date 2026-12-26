@@ -4,13 +4,13 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { aboutSchema, JsonLd } from "@/lib/schema";
 import { education, principles, site } from "@/content/site";
-import { faq } from "@/content/faq";
+import { pageFaq } from "@/content/faq";
 
 type Params = { params: Promise<{ lang: string }> };
 
 const words = {
-  es: { title: ["Vengo del diseño.", "Termino en producción."], meta: "Sobre mí: AI Product Builder", desc: "Quién es Julián Kondratavicius, qué es un AI Product Builder, qué productos construyó, con qué empresas trabajó y cómo contactarlo.", lead: "Estudié diseño industrial y pasé cinco años diseñando productos digitales. Hoy también los construyo y los pongo a andar.", ask: "Lo que me suelen preguntar", think: "En qué creo", study: "Formación" },
-  en: { title: ["I come from design.", "I finish in production."], meta: "About: AI Product Builder", desc: "Who Julián Kondratavicius is, what an AI Product Builder is, which products he has built, which companies he has worked with and how to reach him.", lead: "I studied industrial design and spent five years designing digital products. Today I also build them and get them running.", ask: "What people usually ask me", think: "What I believe", study: "Education" },
+  es: { title: ["Vengo del diseño.", "Termino en producción."], meta: "Sobre mí: AI Product Builder", desc: "Quién es Julián Kondratavicius, qué es un AI Product Builder, qué productos construyó, con qué empresas trabajó y cómo contactarlo.", lead: "Estudié diseño industrial y pasé cinco años diseñando productos digitales. Hoy también los construyo y los pongo a andar.", ask: "Preguntas frecuentes", think: "En qué creo", study: "Formación" },
+  en: { title: ["I come from design.", "I finish in production."], meta: "About: AI Product Builder", desc: "Who Julián Kondratavicius is, what an AI Product Builder is, which products he has built, which companies he has worked with and how to reach him.", lead: "I studied industrial design and spent five years designing digital products. Today I also build them and get them running.", ask: "Frequently asked questions", think: "What I believe", study: "Education" },
 } as const;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -38,7 +38,7 @@ export default async function AboutPage({ params }: Params) {
       </section>
       <section className="qa">
         <h2 className="mid">{w.ask}</h2>
-        {faq.map((f) => <article key={f.q.es}><h3>{f.q[locale]}</h3><p>{f.a[locale]}</p></article>)}
+        {pageFaq.map((f) => <article key={f.q.es}><h3>{f.q[locale]}</h3><p>{f.a[locale]}</p></article>)}
       </section>
       <section className="study">
         <h2 className="mid">{w.study}</h2>

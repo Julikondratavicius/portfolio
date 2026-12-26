@@ -49,7 +49,8 @@ h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
 /* ── Botones ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 500; white-space: nowrap; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .25s, color .25s, transform .4s var(--ease), box-shadow .25s; }
 .btn-fill { background: var(--fg); color: var(--bg); box-shadow: none; }
-.btn:active { transform: scale(.96); }
+/* Los .cover no se achican: un transform encogería su ::after, que hace clickeable toda la tarjeta, justo antes de soltar el click. */
+.btn:not(.cover):active { transform: scale(.96); }
 @media (hover: hover) {
   .btn:hover { background: var(--fg); color: var(--bg); }
   .btn-fill:hover { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
@@ -93,15 +94,12 @@ h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
 .hero { height: 100svh; min-height: 560px; }
 .hero { --bg: var(--paper); --fg: var(--ink); touch-action: pan-y; }
 .hero .split-line path { stroke: none; }
-.hero-in { height: 100%; padding: clamp(84px, 12svh, 140px) var(--gutter) calc(var(--gutter) + var(--dock)); display: grid; grid-template-rows: 1fr auto auto; gap: clamp(20px, 3svh, 40px); }
+.hero-in { height: 100%; padding: clamp(84px, 12svh, 140px) var(--gutter) calc(var(--gutter) + var(--dock)); display: grid; grid-template-rows: 1fr auto; gap: clamp(20px, 3svh, 40px); }
 .hero .mega { align-self: center; margin-left: -.055em; }
 .hero-text { font-size: clamp(21px, 2.25vw, 38px); font-weight: 500; line-height: 1.14; letter-spacing: -0.032em; max-width: 25ch; min-height: 3.42em; text-wrap: balance; }
 .split-zero .hero-text { color: var(--dim); }
 .hero .grip { top: 76%; background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper); }
 .hero .grip:focus-visible { outline-color: #0a6cff; }
-.axis { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; border-top: 1.5px solid currentColor; padding-top: 12px; }
-.axis span { display: flex; gap: 10px; }
-.axis b { font-weight: 500; opacity: .56; }
 
 /* ── Proyectos: escenas ──
    --in  sube desde abajo · --out  lo tapa el siguiente */

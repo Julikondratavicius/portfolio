@@ -36,7 +36,7 @@ const project = (p: Project) => [
   ...(p.url ? [`Live: ${p.url}`] : []),
   `Role: ${p.role.en}. When: ${years(p.year, "en")}. Platforms: ${p.where.en}. Industry: ${p.industry.en}.`,
   "", p.intro.en,
-  "", `Problem: ${p.problem.en}`,
+  "", `${p.problemLabel?.en ?? "Problem"}: ${p.problem.en}`,
   ...p.steps.map((s) => `- ${s.title.en}: ${s.text.en}`),
   `Result: ${p.result.en}`,
 ];

@@ -14,18 +14,18 @@ const words = {
   es: {
     title: ["AI Product", "Builder"],
     intro: "De una idea suelta a un producto que la gente usa. Estrategia, diseño y código en las mismas manos.",
-    zero: "Idea", one: "Producto", line: "Línea de idea a producto", hint: "Arrastrá",
+    line: "Línea de idea a producto", hint: "Arrastrá",
     work: "Proyectos",
-    soon: "Próximamente", next: "El próximo es el tuyo", nextText: "Un creador de CVs y portfolios para diseñadores que no quieren verse como todos.",
+    soon: "Próximamente", next: "Un portfolio como ningún otro", nextText: "Para diseñadores: cargás tu CV y tu trabajo, elegís entre tres portfolios distintos y publicás el tuyo con tu propio link.",
     method: ["Construir se volvió fácil.", "Elegir qué construir, no."],
     exp: "Experiencia", expText: "Más de 5 años diseñando productos de salud, finanzas, movilidad y deporte.", about: "Más sobre mí",
   },
   en: {
     title: ["AI Product", "Builder"],
     intro: "From a loose idea to a product people use. Strategy, design and code in the same hands.",
-    zero: "Idea", one: "Product", line: "Line from idea to product", hint: "Drag",
+    line: "Line from idea to product", hint: "Drag",
     work: "Projects",
-    soon: "Coming soon", next: "The next one is yours", nextText: "A résumé and portfolio creator for designers who don’t want to look like everyone else.",
+    soon: "Coming soon", next: "A portfolio like no other", nextText: "For designers: add your résumé and your work, choose from three different portfolios and publish yours with your own link.",
     method: ["Building got easy.", "Choosing what to build didn’t."],
     exp: "Experience", expText: "5+ years designing products in health, finance, mobility and sports.", about: "More about me",
   },
@@ -36,7 +36,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   if (!isLocale(lang)) notFound();
   const locale: Locale = lang;
   const c = words[locale];
-  const axis = <div className="axis" aria-hidden="true"><span><b>0</b>{c.zero}</span><span>{c.one}<b>1</b></span></div>;
 
   return (
     <main className="home">
@@ -44,8 +43,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <Split
         rest={0.58} className="hero" label={c.line} hint={c.hint}
-        zero={<div className="hero-in"><p className="mega wire">{c.title.map((l) => <span key={l}>{l}</span>)}</p><p className="hero-text">{c.intro}</p>{axis}</div>}
-        one={<div className="hero-in"><h1 className="mega">{c.title.map((l) => <span key={l}>{l} </span>)}</h1><p className="hero-text">{c.intro}</p>{axis}</div>}
+        zero={<div className="hero-in"><p className="mega wire">{c.title.map((l) => <span key={l}>{l}</span>)}</p><p className="hero-text">{c.intro}</p></div>}
+        one={<div className="hero-in"><h1 className="mega">{c.title.map((l) => <span key={l}>{l} </span>)}</h1><p className="hero-text">{c.intro}</p></div>}
       />
 
       <section id="work" aria-labelledby="work-title">

@@ -39,6 +39,8 @@ export interface Project {
   /** Qué es, con un poco más de detalle. Abre el caso. */
   intro: Localized<string>;
   problem: Localized<string>;
+  /** Cuando el proyecto no nació de un problema. Por defecto, "El problema". */
+  problemLabel?: Localized<string>;
   steps: [Step, Step, Step];
   result: Localized<string>;
 }
