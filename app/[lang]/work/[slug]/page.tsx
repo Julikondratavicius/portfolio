@@ -6,7 +6,6 @@ import { href } from "@/lib/href";
 import { getProject, moreProjects, projects, years } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { caseSchema, JsonLd } from "@/lib/schema";
-import { Game } from "@/components/game";
 import { fit, ProjectCard, Shot, toneStyle } from "@/components/project";
 import { Scene } from "@/components/scene";
 import { Walk } from "@/components/walk";
@@ -73,7 +72,7 @@ export default async function CasePage({ params }: Params) {
       <h2 className="walk-title">{c.did}</h2>
       <Walk project={p} locale={locale} />
 
-      {game && p.url && <Game src={p.url} locale={locale}><Shot project={p} n={1} locale={locale} decorative /></Game>}
+      {game && p.url && <section className="game"><a href={p.url} target="_blank" rel="noreferrer" aria-label={`${c.play}: ${p.name}`}><Shot project={p} n={1} locale={locale} decorative /><span className="btn btn-fill">{c.play}</span></a></section>}
 
       <section className="say say-end">
         <h2>{c.result}</h2>

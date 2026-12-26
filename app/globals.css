@@ -237,11 +237,10 @@ html:not(.js) .walk-steps li { opacity: 1; }
 .walk-inline { display: none; }
 
 .game { padding: clamp(60px, 9vw, 140px) var(--gutter) 0; }
-.game button { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--r); aspect-ratio: 16 / 9; }
+.game a { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--r); aspect-ratio: 16 / 9; }
 .game img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); transition: filter .5s, transform 1.2s var(--ease); }
-.game button:hover img { filter: brightness(.75); transform: scale(1.03); }
+.game a:hover img { filter: brightness(.75); transform: scale(1.03); }
 .game .btn { position: absolute; inset: 0; margin: auto; width: fit-content; height: 72px; padding: 0 38px; font-size: 24px; letter-spacing: -0.03em; }
-.game iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r); background: #000; }
 
 .more { background: var(--ink); color: var(--paper); --bg: var(--ink); --fg: var(--paper); padding: clamp(60px, 7vw, 120px) clamp(14px, 1.4vw, 24px) clamp(14px, 1.4vw, 24px); }
 .more header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 calc(var(--gutter) - clamp(14px, 1.4vw, 24px)) clamp(28px, 3vw, 50px); }
@@ -318,7 +317,7 @@ html:not(.js) .walk-steps li { opacity: 1; }
   .exp .exp-when { grid-row: 1; grid-column: 2; font-size: 15px; }
   .say small { grid-column: 1; }
   .say p { font-size: clamp(38px, 11.4vw, 56px); }
-  .game button, .game iframe { aspect-ratio: 3 / 4; }
+  .game a { aspect-ratio: 3 / 4; }
   .foot { min-height: 0; padding-top: 80px; }
   .foot h2 { font-size: 14.6vw; }
   .foot-work { columns: 2; }
